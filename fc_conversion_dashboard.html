@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FC Conversion Dashboard — New Logo</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#ffffff;--bg2:#f5f5f3;--bg3:#ebebeb;--tx:#1a1a1a;--tx2:#6b6b6b;--tx3:#999;--bd:#e0e0e0;--bd2:#ccc;--grn:#1D9E75;--amb:#BA7517;--red:#E24B4A;--cor:#D85A30;--pur:#534AB7;--gry:#888780}
+@media(prefers-color-scheme:dark){:root{--bg:#1a1a1a;--bg2:#252525;--bg3:#333;--tx:#e8e8e8;--tx2:#999;--tx3:#666;--bd:#333;--bd2:#555}}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--tx);padding:16px;font-size:14px;line-height:1.5}
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tab{padding:6px 16px;font-size:13px;font-weight:500;border-radius:8px;cursor:pointer;border:1px solid var(--bd);background:transparent;color:var(--tx2);transition:all .15s}
+.tab:hover{background:var(--bg2)}
+.tab.active{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.meta{font-size:12px;color:var(--tx3);margin-bottom:20px;line-height:1.5}
+.sec{margin-bottom:32px}
+.st{font-size:13px;font-weight:600;color:var(--tx2);letter-spacing:0.04em;text-transform:uppercase;margin-bottom:12px}
+.desc{font-size:12px;color:var(--tx3);margin-bottom:12px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.mc{background:var(--bg2);border-radius:8px;padding:12px 14px}
+.ml{font-size:11px;color:var(--tx2);margin-bottom:2px}
+.mv{font-size:20px;font-weight:600}
+.ms{font-size:10px;color:var(--tx3);margin-top:2px;line-height:1.4}
+.grn{color:var(--grn)}.amb{color:var(--amb)}.red{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:8px}
+th{text-align:left;padding:8px 6px;font-weight:600;color:var(--tx2);font-size:11px;border-bottom:1px solid var(--bd2);text-transform:uppercase}
+th.r{text-align:right}
+th.c{text-align:center}
+td{padding:8px 6px;border-bottom:1px solid var(--bd);color:var(--tx)}
+td.r{text-align:right;font-variant-numeric:tabular-nums}
+td.c{text-align:center}
+td.b{font-weight:600}
+.bar-w{height:18px;background:var(--bg2);border-radius:4px;display:flex;overflow:hidden;min-width:80px}
+.bar-w .bw{background:var(--grn)}.bar-w .bl{background:var(--red)}
+.loss-bar{height:16px;border-radius:4px;display:inline-block;min-width:2px}
+.sep{height:1px;background:var(--bd);margin:8px 0 20px}
+.cb{background:var(--bg2);border-left:3px solid var(--amb);padding:10px 14px;margin:10px 0;font-size:12px;color:var(--tx2);line-height:1.5}
+.cb2{background:var(--bg2);border-left:3px solid var(--bd);padding:10px 14px;margin:10px 0;font-size:12px;color:var(--tx3);line-height:1.5;font-style:italic}
+.leg{display:flex;gap:14px;font-size:11px;color:var(--tx2);margin-bottom:8px}
+.leg span{display:flex;align-items:center;gap:4px}
+.leg i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.hot{background:#fce8e8;color:#991f1f;font-weight:600;border-radius:4px}
+.warm{background:#fdf3e0;color:#7a5000;font-weight:500;border-radius:4px}
+@media(prefers-color-scheme:dark){.hot{background:#3d1414;color:#f7c1c1}.warm{background:#3d2a08;color:#fac775}}
+.arrow{color:var(--red);font-weight:600}
+.empty{font-size:13px;color:var(--tx3);padding:16px 0}
+@media(max-width:600px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+const D={"All":{"label":"All New Logo (Q4 2025 \u2013 Q2 2026)","total":460,"won":33,"lost":354,"open":73,"won_acv":2027793,"lost_acv":11000258,"open_acv":4117165,"avg_won_acv":61448,"overall_wr":8.5,"overall_lr":91.5,"fc_conv":{"Commit":{"won":21,"lost":2,"open":2,"total_closed":23,"win_rate":91.3,"loss_rate":8.7,"won_acv":1590742,"lost_acv":36603,"open_acv":115028},"Best Case":{"won":7,"lost":8,"open":12,"total_closed":15,"win_rate":46.7,"loss_rate":53.3,"won_acv":314777,"lost_acv":246791,"open_acv":1123276},"Pipeline":{"won":2,"lost":48,"open":27,"total_closed":50,"win_rate":4.0,"loss_rate":96.0,"won_acv":75060,"lost_acv":1530275,"open_acv":1522939},"Early Stage":{"won":3,"lost":296,"open":32,"total_closed":299,"win_rate":1.0,"loss_rate":99.0,"won_acv":47215,"lost_acv":9186588,"open_acv":1355922}},"last_stage":{"Identified":{"count":148,"pct":41.8,"acv":4545450},"Discovery":{"count":96,"pct":27.1,"acv":2976900},"Demo":{"count":57,"pct":16.1,"acv":1802059},"Proof":{"count":23,"pct":6.5,"acv":724555},"Plan":{"count":5,"pct":1.4,"acv":166510},"Negotiation":{"count":18,"pct":5.1,"acv":543715}},"cross_tab":{"Early Stage":{"Identified":148,"Discovery":93,"Demo":39,"Proof":5,"Plan":0,"Negotiation":4},"Pipeline":{"Identified":0,"Discovery":3,"Demo":18,"Proof":15,"Plan":5,"Negotiation":7},"Best Case":{"Identified":0,"Discovery":0,"Demo":0,"Proof":3,"Plan":0,"Negotiation":5},"Commit":{"Identified":0,"Discovery":0,"Demo":0,"Proof":0,"Plan":0,"Negotiation":2}},"active_downgrades":[{"name":"Jarrell- Stratus - March 2026","stage":"Demo","fc_standard":"Pipeline","fc_editable":"Early Stage","acv":200000},{"name":"Team Industries OPP New Logo","stage":"Demo","fc_standard":"Pipeline","fc_editable":"Early Stage","acv":155404},{"name":"Universal Piping - Stratus - Feb 2026","stage":"Negotiation","fc_standard":"Commit","fc_editable":"Best Case","acv":146500},{"name":"Miller Electric Company - Stratus","stage":"Plan","fc_standard":"Best Case","fc_editable":"Pipeline","acv":74000},{"name":"The Newtron Group - Stratus - 2026 Jan","stage":"Plan","fc_standard":"Best Case","fc_editable":"Pipeline","acv":50400},{"name":"LeanScale Account 2 - Test OPP (1)","stage":"Plan","fc_standard":"Best Case","fc_editable":"Early Stage","acv":33022},{"name":"LeanScale Account 2 - Test OPP (2)","stage":"Plan","fc_standard":"Best Case","fc_editable":"Early Stage","acv":31500},{"name":"KAR & Larrabee Mechanical","stage":"Negotiation","fc_standard":"Commit","fc_editable":"Best Case","acv":31000},{"name":"S3H Inc. - Stratus - April 2026","stage":"Demo","fc_standard":"Pipeline","fc_editable":"Early Stage","acv":31000}],"total_downgrades":42,"total_downgrade_acv":2780620,"loss_reasons":[["Timing",159],["Weak Champion",69],["Technical Fit",56],["Lack of Pain",31],["(blank)",19],["Not in ICP",7],["Price to Value",5],["Competition",5],["Deferred to Renewal",3]]},"Q4 2025":{"label":"Q4 2025","total":206,"won":15,"lost":191,"open":0,"won_acv":595222,"lost_acv":5972770,"open_acv":0,"avg_won_acv":39681,"overall_wr":7.3,"overall_lr":92.7,"fc_conv":{"Commit":{"won":9,"lost":2,"open":0,"total_closed":11,"win_rate":81.8,"loss_rate":18.2,"won_acv":341068,"lost_acv":36603,"open_acv":0},"Best Case":{"won":5,"lost":4,"open":0,"total_closed":9,"win_rate":55.6,"loss_rate":44.4,"won_acv":222704,"lost_acv":124450,"open_acv":0},"Pipeline":{"won":1,"lost":21,"open":0,"total_closed":22,"win_rate":4.5,"loss_rate":95.5,"won_acv":31450,"lost_acv":697028,"open_acv":0},"Early Stage":{"won":0,"lost":164,"open":0,"total_closed":164,"win_rate":0.0,"loss_rate":100.0,"won_acv":0,"lost_acv":5114688,"open_acv":0}},"last_stage":{"Identified":{"count":85,"pct":44.5,"acv":2613450},"Discovery":{"count":45,"pct":23.6,"acv":1395000},"Demo":{"count":29,"pct":15.2,"acv":914609},"Proof":{"count":7,"pct":3.7,"acv":233059},"Plan":{"count":3,"pct":1.6,"acv":116009},"Negotiation":{"count":16,"pct":8.4,"acv":490574}},"cross_tab":{"Early Stage":{"Identified":85,"Discovery":44,"Demo":22,"Proof":3,"Plan":0,"Negotiation":4},"Pipeline":{"Identified":0,"Discovery":1,"Demo":7,"Proof":3,"Plan":3,"Negotiation":7},"Best Case":{"Identified":0,"Discovery":0,"Demo":0,"Proof":1,"Plan":0,"Negotiation":3},"Commit":{"Identified":0,"Discovery":0,"Demo":0,"Proof":0,"Plan":0,"Negotiation":2}},"active_downgrades":[],"total_downgrades":15,"total_downgrade_acv":595222,"loss_reasons":[["Timing",94],["Technical Fit",36],["Weak Champion",25],["(blank)",18],["Lack of Pain",9],["Competition",5],["Price to Value",3],["Not in ICP",1]]},"Q1 2026":{"label":"Q1 2026","total":166,"won":16,"lost":148,"open":2,"won_acv":1241390,"lost_acv":4548488,"open_acv":81995,"avg_won_acv":77587,"overall_wr":9.8,"overall_lr":90.2,"fc_conv":{"Commit":{"won":10,"lost":0,"open":0,"total_closed":10,"win_rate":100.0,"loss_rate":0.0,"won_acv":1058493,"lost_acv":0,"open_acv":0},"Best Case":{"won":2,"lost":4,"open":0,"total_closed":6,"win_rate":33.3,"loss_rate":66.7,"won_acv":92073,"lost_acv":122341,"open_acv":0},"Pipeline":{"won":1,"lost":25,"open":0,"total_closed":26,"win_rate":3.8,"loss_rate":96.2,"won_acv":43610,"lost_acv":757247,"open_acv":0},"Early Stage":{"won":3,"lost":119,"open":2,"total_closed":122,"win_rate":2.5,"loss_rate":97.5,"won_acv":47215,"lost_acv":3668900,"open_acv":81995}},"last_stage":{"Identified":{"count":58,"pct":39.2,"acv":1777000},"Discovery":{"count":45,"pct":30.4,"acv":1395900},"Demo":{"count":26,"pct":17.6,"acv":806450},"Proof":{"count":15,"pct":10.1,"acv":465496},"Plan":{"count":2,"pct":1.4,"acv":50502},"Negotiation":{"count":2,"pct":1.4,"acv":53141}},"cross_tab":{"Early Stage":{"Identified":58,"Discovery":43,"Demo":16,"Proof":2,"Plan":0,"Negotiation":0},"Pipeline":{"Identified":0,"Discovery":2,"Demo":10,"Proof":11,"Plan":2,"Negotiation":0},"Best Case":{"Identified":0,"Discovery":0,"Demo":0,"Proof":2,"Plan":0,"Negotiation":2},"Commit":{"Identified":0,"Discovery":0,"Demo":0,"Proof":0,"Plan":0,"Negotiation":0}},"active_downgrades":[],"total_downgrades":16,"total_downgrade_acv":1241390,"loss_reasons":[["Timing",64],["Weak Champion",38],["Lack of Pain",20],["Technical Fit",17],["Not in ICP",4],["Deferred to Renewal",3],["Price to Value",2]]},"Q2 2026":{"label":"Q2 2026 (in progress)","total":88,"won":2,"lost":15,"open":71,"won_acv":191181,"lost_acv":479000,"open_acv":4035170,"avg_won_acv":95591,"overall_wr":11.8,"overall_lr":88.2,"fc_conv":{"Commit":{"won":2,"lost":0,"open":2,"total_closed":2,"win_rate":100.0,"loss_rate":0.0,"won_acv":191181,"lost_acv":0,"open_acv":115028},"Best Case":{"won":0,"lost":0,"open":12,"total_closed":0,"win_rate":null,"loss_rate":null,"won_acv":0,"lost_acv":0,"open_acv":1123276},"Pipeline":{"won":0,"lost":2,"open":27,"total_closed":2,"win_rate":0.0,"loss_rate":100.0,"won_acv":0,"lost_acv":76000,"open_acv":1522939},"Early Stage":{"won":0,"lost":13,"open":30,"total_closed":13,"win_rate":0.0,"loss_rate":100.0,"won_acv":0,"lost_acv":403000,"open_acv":1273927}},"last_stage":{"Identified":{"count":5,"pct":33.3,"acv":155000},"Discovery":{"count":6,"pct":40.0,"acv":186000},"Demo":{"count":2,"pct":13.3,"acv":81000},"Proof":{"count":1,"pct":6.7,"acv":26000},"Plan":{"count":0,"pct":0.0,"acv":0},"Negotiation":{"count":0,"pct":0.0,"acv":0}},"cross_tab":{"Early Stage":{"Identified":5,"Discovery":6,"Demo":1,"Proof":0,"Plan":0,"Negotiation":0},"Pipeline":{"Identified":0,"Discovery":0,"Demo":1,"Proof":1,"Plan":0,"Negotiation":0},"Best Case":{"Identified":0,"Discovery":0,"Demo":0,"Proof":0,"Plan":0,"Negotiation":0},"Commit":{"Identified":0,"Discovery":0,"Demo":0,"Proof":0,"Plan":0,"Negotiation":0}},"active_downgrades":[{"name":"Jarrell- Stratus - March 2026","stage":"Demo","fc_standard":"Pipeline","fc_editable":"Early Stage","acv":200000},{"name":"Team Industries OPP New Logo","stage":"Demo","fc_standard":"Pipeline","fc_editable":"Early Stage","acv":155404},{"name":"Universal Piping - Stratus - Feb 2026","stage":"Negotiation","fc_standard":"Commit","fc_editable":"Best Case","acv":146500},{"name":"Miller Electric Company - Stratus","stage":"Plan","fc_standard":"Best Case","fc_editable":"Pipeline","acv":74000},{"name":"The Newtron Group - Stratus - 2026 Jan","stage":"Plan","fc_standard":"Best Case","fc_editable":"Pipeline","acv":50400},{"name":"LeanScale Account 2 - Test OPP (1)","stage":"Plan","fc_standard":"Best Case","fc_editable":"Early Stage","acv":33022},{"name":"LeanScale Account 2 - Test OPP (2)","stage":"Plan","fc_standard":"Best Case","fc_editable":"Early Stage","acv":31500},{"name":"KAR & Larrabee Mechanical","stage":"Negotiation","fc_standard":"Commit","fc_editable":"Best Case","acv":31000},{"name":"S3H Inc. - Stratus - April 2026","stage":"Demo","fc_standard":"Pipeline","fc_editable":"Early Stage","acv":31000}],"total_downgrades":11,"total_downgrade_acv":944008,"loss_reasons":[["Weak Champion",6],["Technical Fit",3],["Not in ICP",2],["Lack of Pain",2],["(blank)",1],["Timing",1]]}};
+
+const FC=["Commit","Best Case","Pipeline","Early Stage"];
+const ST=["Identified","Discovery","Demo","Proof","Plan","Negotiation"];
+const W={"Commit":0.90,"Best Case":0.45,"Pipeline":0.04,"Early Stage":0.01};
+const fmt=v=>{if(v>=1e6)return"$"+(v/1e6).toFixed(2)+"M";if(v>=1e3)return"$"+Math.round(v/1e3)+"K";return"$"+Math.round(v)};
+const wrc=r=>r===null?"var(--tx3)":r>=80?"var(--grn)":r>=40?"var(--amb)":"var(--red)";
+const lrc=r=>r===null?"var(--tx3)":r>=80?"var(--red)":r>=40?"var(--amb)":"var(--grn)";
+const lossColors=["var(--red)","var(--cor)","var(--amb)","var(--gry)","var(--pur)","#5F5E5A","#5F5E5A","#5F5E5A","#5F5E5A"];
+
+let current="All";
+
+function render(){
+  const d=D[current];
+  const mx=Math.max(...Object.values(d.last_stage).map(x=>x.count),1);
+  const el=document.getElementById("app");
+
+  let h="";
+
+  // TABS
+  h+=`<div class="tabs">`;
+  ["All","Q4 2025","Q1 2026","Q2 2026"].forEach(t=>{
+    h+=`<button class="tab${t===current?" active":""}" onclick="current='${t}';render()">${t==="All"?"All New Logo":t}</button>`;
+  });
+  h+=`</div>`;
+
+  // META
+  h+=`<div class="meta">${d.label} &middot; New Logo only &middot; close date filter &middot; ${d.total} deals &middot; ${d.won} won / ${d.lost} lost / ${d.open} open &middot; field: Forecast_Category_editable__c</div>`;
+
+  // 1. WIN/LOSS OVERVIEW
+  h+=`<div class="sec"><div class="st">Win / loss overview</div>`;
+  h+=`<div class="desc">Win rate = won &divide; (won + lost). Loss rate = lost &divide; (won + lost). Open deals excluded from rates.</div>`;
+  h+=`<div class="g4">`;
+  h+=mc("Overall win rate",d.overall_wr!=null?d.overall_wr+"%":"—",wrc(d.overall_wr),d.won+" won of "+(d.won+d.lost)+" closed");
+  h+=mc("Overall loss rate",d.overall_lr!=null?d.overall_lr+"%":"—",lrc(d.overall_lr),d.lost+" lost of "+(d.won+d.lost)+" closed");
+  h+=mc("Total won ACV",fmt(d.won_acv),"var(--grn)","Avg: "+fmt(d.avg_won_acv)+" per deal");
+  h+=mc("Total lost ACV",fmt(d.lost_acv),"var(--red)",d.lost+" deals closed lost");
+  h+=`</div>`;
+  if(d.open>0) h+=`<div class="mc" style="margin-bottom:12px"><div class="ml">Open pipeline (not yet resolved)</div><div class="mv">${fmt(d.open_acv)}</div><div class="ms">${d.open} open deals with close date in this period</div></div>`;
+  h+=`</div><div class="sep"></div>`;
+
+  // 2. FC CONVERSION
+  h+=`<div class="sec"><div class="st">Forecast category conversion rates (closed deals only)</div>`;
+  h+=`<div class="g4">`;
+  FC.forEach(fc=>{const c=d.fc_conv[fc];h+=mc(fc,c.win_rate!=null?c.win_rate+"%":"—",wrc(c.win_rate),c.won+"W / "+c.lost+"L"+(c.open>0?" / "+c.open+" open":"")+"<br>"+fmt(c.won_acv)+" won");});
+  h+=`</div>`;
+  h+=`<div class="leg"><span><i style="background:var(--grn)"></i>Won</span><span><i style="background:var(--red)"></i>Lost</span></div>`;
+  h+=`<table><thead><tr><th>FC bucket (editable)</th><th style="min-width:100px"></th><th class="r">Won</th><th class="r">Lost</th><th class="r">Win rate</th><th class="r">Loss rate</th><th class="r">Won ACV</th><th class="r">Lost ACV</th></tr></thead><tbody>`;
+  FC.forEach(fc=>{const c=d.fc_conv[fc];
+    h+=`<tr><td class="b">${fc}</td><td>${bar(c.won,c.lost,c.total_closed)}</td><td class="r">${c.won}</td><td class="r">${c.lost}</td><td class="r b" style="color:${wrc(c.win_rate)}">${c.win_rate!=null?c.win_rate+"%":"—"}</td><td class="r" style="color:${lrc(c.loss_rate)}">${c.loss_rate!=null?c.loss_rate+"%":"—"}</td><td class="r">${fmt(c.won_acv)}</td><td class="r">${fmt(c.lost_acv)}</td></tr>`;
+  });
+  h+=`</tbody></table></div><div class="sep"></div>`;
+
+  // 3. HIGHEST STAGE AT LOSS
+  h+=`<div class="sec"><div class="st">Highest stage reached before closed lost (${d.lost} deals)</div>`;
+  if(d.lost===0){h+=`<div class="empty">No closed lost deals in this period yet.</div>`}
+  else{
+    h+=`<table><thead><tr><th>Last stage</th><th style="min-width:160px"></th><th class="r">Deals</th><th class="r">% of lost</th><th class="r">Lost ACV</th></tr></thead><tbody>`;
+    ST.forEach(st=>{const x=d.last_stage[st];if(!x||x.count===0)return;
+      h+=`<tr><td>${st}</td><td><div class="bar-w"><div class="bl" style="width:${(x.count/mx)*100}%"></div></div></td><td class="r">${x.count}</td><td class="r">${x.pct}%</td><td class="r">${fmt(x.acv)}</td></tr>`;
+    });
+    h+=`</tbody></table>`;
+  }
+  h+=`</div><div class="sep"></div>`;
+
+  // 4. CROSS TAB
+  h+=`<div class="sec"><div class="st">FC &times; last stage — where closed lost deals die by FC bucket</div>`;
+  if(d.lost===0){h+=`<div class="empty">No closed lost deals in this period.</div>`}
+  else{
+    h+=`<table><thead><tr><th>FC at loss</th>`;
+    ST.forEach(st=>{h+=`<th class="c">${st}</th>`});
+    h+=`<th class="r">Total</th></tr></thead><tbody>`;
+    ["Early Stage","Pipeline","Best Case","Commit"].forEach(fc=>{
+      const row=d.cross_tab[fc];const tot=ST.reduce((a,st)=>a+(row[st]||0),0);
+      if(tot===0)return;
+      const mxc=Math.max(...ST.map(st=>row[st]||0));
+      h+=`<tr><td class="b">${fc}</td>`;
+      ST.forEach(st=>{const v=row[st]||0;const hot=v>0&&v===mxc&&v>=10;const warm=v>=5&&!hot;
+        h+=`<td class="c${hot?" hot":warm?" warm":""}" style="color:${v===0?"var(--tx3)":""}">${v===0?"—":v}</td>`;
+      });
+      h+=`<td class="r b">${tot}</td></tr>`;
+    });
+    h+=`</tbody></table>`;
+  }
+  h+=`</div><div class="sep"></div>`;
+
+  // 5. BACKWARD MOVEMENT
+  h+=`<div class="sec"><div class="st">Active backward movement — FC editable downgraded (${d.active_downgrades.length} open deals)</div>`;
+  h+=`<div class="desc">Deals where Forecast_Category_editable__c was manually set lower than SF stage-based automation. Only open/active deals shown.</div>`;
+  h+=`<div class="cb2">Follow-up: Pull OpportunityFieldHistory for full FC change timeline with actual timestamps to track every Commit &rarr; Best Case, Best Case &rarr; Pipeline movement historically.</div>`;
+  if(d.active_downgrades.length===0){
+    h+=`<div class="cb" style="border-left-color:var(--bd)">No active FC editable downgrades in this period. All ${d.total_downgrades} mismatches are on closed-won deals where the editable field retained its last active value.</div>`;
+  }else{
+    h+=`<table><thead><tr><th>Deal</th><th>Stage</th><th>Standard FC</th><th></th><th>FC editable</th><th class="r">ACV</th></tr></thead><tbody>`;
+    d.active_downgrades.forEach(dg=>{
+      h+=`<tr><td>${dg.name}</td><td style="color:var(--tx2)">${dg.stage}</td><td>${dg.fc_standard}</td><td class="arrow">&rarr;</td><td class="b">${dg.fc_editable}</td><td class="r">${fmt(dg.acv)}</td></tr>`;
+    });
+    h+=`</tbody></table>`;
+  }
+  h+=`</div><div class="sep"></div>`;
+
+  // 6. WEIGHTED FORECAST
+  h+=`<div class="sec"><div class="st">Implied weights for forecast triangulation</div>`;
+  h+=`<div class="desc">Historic conversion rates applied to open pipeline. Weights based on all-up FC conversion across Q4 2025 – Q2 2026 closed deals.</div>`;
+  h+=`<table><thead><tr><th>FC bucket (editable)</th><th class="r">Historic win rate</th><th class="r">Suggested weight</th><th class="r">Open deals</th><th class="r">Open ACV</th><th class="r">Weighted ACV</th></tr></thead><tbody>`;
+  let totOpen=0,totOpenAcv=0,totWeighted=0;
+  FC.forEach(fc=>{const c=d.fc_conv[fc];const w=W[fc];const wt=Math.round(c.open_acv*w);
+    totOpen+=c.open;totOpenAcv+=c.open_acv;totWeighted+=wt;
+    h+=`<tr><td class="b">${fc}</td><td class="r" style="color:${wrc(c.win_rate)}">${c.win_rate!=null?c.win_rate+"%":"—"}</td><td class="r">${Math.round(w*100)}%</td><td class="r">${c.open}</td><td class="r">${fmt(c.open_acv)}</td><td class="r b">${fmt(wt)}</td></tr>`;
+  });
+  h+=`<tr style="border-top:2px solid var(--bd2)"><td class="b" colspan="3">Total weighted pipeline</td><td class="r b">${totOpen}</td><td class="r b">${fmt(totOpenAcv)}</td><td class="r b" style="font-size:16px;color:var(--grn)">${fmt(totWeighted)}</td></tr>`;
+  h+=`</tbody></table></div><div class="sep"></div>`;
+
+  // 7. LOSS REASONS
+  h+=`<div class="sec"><div class="st">Top loss reasons (${d.lost} closed lost)</div>`;
+  if(d.loss_reasons.length===0){h+=`<div class="empty">No closed lost deals in this period.</div>`}
+  else{
+    const mxr=d.loss_reasons[0]?d.loss_reasons[0][1]:1;
+    h+=`<table><thead><tr><th>Reason</th><th style="min-width:160px"></th><th class="r">Count</th><th class="r">% of lost</th></tr></thead><tbody>`;
+    d.loss_reasons.forEach(([r,c],i)=>{
+      const pct=d.lost>0?Math.round(c/d.lost*100):0;
+      h+=`<tr><td>${r}</td><td><div class="loss-bar" style="width:${(c/mxr)*100}%;background:${lossColors[i]||"#5F5E5A"}"></div></td><td class="r">${c}</td><td class="r">${pct}%</td></tr>`;
+    });
+    h+=`</tbody></table>`;
+  }
+  h+=`</div>`;
+
+  el.innerHTML=h;
+}
+
+function mc(label,value,color,sub){
+  return`<div class="mc"><div class="ml">${label}</div><div class="mv" style="color:${color}">${value}</div><div class="ms">${sub}</div></div>`;
+}
+
+function bar(w,l,t){
+  if(!t)return`<div class="bar-w"></div>`;
+  const wp=Math.max(w/t*100,w>0?2:0);
+  const lp=Math.max(l/t*100,l>0?2:0);
+  let h=`<div class="bar-w">`;
+  if(w>0)h+=`<div class="bw" style="width:${wp}%"></div>`;
+  if(l>0)h+=`<div class="bl" style="width:${lp}%"></div>`;
+  h+=`</div>`;
+  return h;
+}
+
+render();
+</script>
+</body>
+</html>
